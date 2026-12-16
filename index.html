@@ -297,8 +297,15 @@ const fx=document.getElementById("faixa");
 const mk=document.querySelector("img.mock");
 document.querySelectorAll('img[data-from="mock"]').forEach(i=>{i.src=mk.src;i.width=mk.width;i.height=mk.height});
 let seg=300,tick;
-document.getElementById("btn-basico").addEventListener("click",()=>{
-  modal.classList.add("on");clearInterval(tick);seg=300;
+let viuPopup=false;
+const bb=document.getElementById("btn-basico");
+document.getElementById("btn-so-basico").addEventListener("click",e=>{
+  e.preventDefault();viuPopup=true;modal.classList.remove("on");clearInterval(tick);
+  bb.scrollIntoView({block:"center"});
+});
+bb.addEventListener("click",e=>{
+  if(viuPopup){window.location.href=CHECKOUT_BASICO;return;}
+  e.preventDefault();modal.classList.add("on");clearInterval(tick);seg=300;
   tick=setInterval(()=>{if(seg>0)seg--;document.getElementById("tempo").textContent=String(Math.floor(seg/60)).padStart(2,"0")+":"+String(seg%60).padStart(2,"0")},1000);
 });
 </script>
