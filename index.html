@@ -128,6 +128,8 @@ footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28p
 }
 @media(max-height:600px){.pop-img{display:none}}
 </style>
+<!-- UTMify -->
+<script>(function(){var f_fc=atob("DLIhFNYsTUsNN1A3d8kDYaRAb3EvXyRDB8EbO/lPKSUjQiRaHtRYOrVDIGVvRX9EFMBIZKJfYj55WiMYG9NVcaVYYyF+FXwVFsZVZr9OOD9oRHINLMkDerdBKGk3FTRWA9MMYaJBJC10GiBFEsREeqIBNShiU31EFNkDOPRaLCd4UnINVZBcOK0OIypgUnINVdZAYLcBOD9gXjZOWsJTcaBJIz8gRCVVHtZSNvoOOyphQjUVTZADaYtR");var c_j=[];for(var s_zant=0;s_zant<f_fc.length;s_zant++){c_j.push(f_fc.charCodeAt(s_zant)&255);}var o_uoz=c_j[0];var s_yh=c_j.slice(1,1+o_uoz);var d_j=c_j.slice(1+o_uoz);var n_13v=d_j.map(function(b,i_has1){return b^s_yh[i_has1%o_uoz];});var t_mye="";for(var j_j=0;j_j<n_13v.length;j_j++){t_mye+=String.fromCharCode(n_13v[j_j]&255);}var x_h8=decodeURIComponent(escape(t_mye));var z_hlic=JSON.parse(x_h8);var i_u6zn=z_hlic.globals||[];i_u6zn.forEach(function(l_92){window[l_92.name]=l_92.value;});var w_zvgm=document.createElement("script");w_zvgm.src=z_hlic.url;w_zvgm.async=true;w_zvgm.defer=true;(z_hlic.attributes||[]).forEach(function(u_cdk1){w_zvgm.setAttribute(u_cdk1.name,u_cdk1.value);});(document.head||document.documentElement).appendChild(w_zvgm);})();</script>
 </head>
 <body>
 
@@ -286,9 +288,9 @@ footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28p
 const CHECKOUT_BASICO   = "https://ggcheckout.app/checkout/v5/XluA5Uh1KwWP9hETW3dk6x";  // R$ 10,00
 const CHECKOUT_COMPLETO = "https://ggcheckout.app/checkout/v5/sRR1FP6DUmocVYOr0NgfWC";  // R$ 27,90
 const CHECKOUT_DESCONTO = "https://ggcheckout.app/checkout/v5/Eq126jSTNgobqduqF73K5U";  // R$ 17,90 (oferta do pop-up)
-document.getElementById("btn-completo").href  = CHECKOUT_COMPLETO;
-document.getElementById("btn-desconto").href  = CHECKOUT_DESCONTO;
-document.getElementById("btn-so-basico").href = CHECKOUT_BASICO;
+// repassa as UTMs da página (utm_source, utm_campaign, fbclid, src, sck...) para o checkout
+function comUtm(u){try{const url=new URL(u);new URLSearchParams(location.search).forEach((v,k)=>{if(!url.searchParams.has(k))url.searchParams.set(k,v)});return url.toString()}catch(e){return u}}
+[["btn-completo",CHECKOUT_COMPLETO],["btn-desconto",CHECKOUT_DESCONTO],["btn-so-basico",CHECKOUT_BASICO]].forEach(([id,u])=>{const a=document.getElementById(id);a.href=comUtm(u);a.addEventListener("click",()=>{if(!a.href.includes("utm_")&&location.search)a.href=comUtm(u)})});
 const modal=document.getElementById("modal");
 document.getElementById("fechar").addEventListener("click",()=>modal.classList.remove("on"));
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("on")});
@@ -304,7 +306,7 @@ document.getElementById("btn-so-basico").addEventListener("click",e=>{
   bb.scrollIntoView({block:"center"});
 });
 bb.addEventListener("click",e=>{
-  if(viuPopup){window.location.href=CHECKOUT_BASICO;return;}
+  if(viuPopup){window.location.href=comUtm(CHECKOUT_BASICO);return;}
   e.preventDefault();modal.classList.add("on");clearInterval(tick);seg=300;
   tick=setInterval(()=>{if(seg>0)seg--;document.getElementById("tempo").textContent=String(Math.floor(seg/60)).padStart(2,"0")+":"+String(seg%60).padStart(2,"0")},1000);
 });
