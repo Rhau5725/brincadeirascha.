@@ -298,7 +298,7 @@ document.getElementById("fechar").addEventListener("click",()=>modal.classList.r
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("on")});
 const fx=document.getElementById("faixa");
 (()=>{const tr=fx.parentElement;[...fx.children].forEach(c=>{const d=c.cloneNode(true);d.setAttribute("aria-hidden","true");const im=d.querySelector("img");if(im)im.loading="lazy";fx.appendChild(d)});
-let toque=false,volta=0,ult=0,pos=0;const vel=38;
+let toque=false,volta=0,ult=0,pos=0;const vel=46;
 const start=()=>{toque=true};const fim=()=>{toque=false;volta=performance.now()+1800;pos=tr.scrollLeft};
 tr.addEventListener("touchstart",start,{passive:true});tr.addEventListener("touchend",fim,{passive:true});tr.addEventListener("touchcancel",fim,{passive:true});
 tr.addEventListener("pointerdown",start);addEventListener("pointerup",()=>{if(toque)fim()});
