@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>+150 Consertos de Casa pra Fazer Sozinho</title>
+<meta name="description" content="150 fichas com passo a passo para consertar sozinho os problemas mais comuns da casa: torneira pingando, descarga vazando, porta rangendo, tomada e muito mais.">
+<meta name="theme-color" content="#f07a1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#f07a1a;--az:#2f6fd0;--esc:#17233d;--la-cl:#fff4ea;--az-cl:#eef4fd;--borda:#e2e8f2;--tx:#22304b;--mu:#65708a;--verm:#d63b3b;--verde:#1f9d61;--fundo:#fffefc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:var(--fundo);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+.tint{background:var(--az-cl)}
+.tint2{background:var(--la-cl)}
+.label{display:block;text-align:center;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--az);margin-bottom:8px}
+h1{font-size:clamp(34px,8.5vw,52px);font-weight:800;letter-spacing:-.06em;line-height:1.05;text-align:center;color:var(--esc)}
+h1 span{color:var(--ac);display:block}
+h2{font-size:clamp(28px,7vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1.1;color:var(--esc);text-align:center;margin-bottom:24px}
+h2 em{font-style:normal;color:var(--ac)}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--esc)}
+.sub{color:var(--mu);text-align:center;font-size:17px;margin:16px auto 22px;max-width:520px}
+.btn{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:18px 20px;border-radius:12px;box-shadow:0 12px 24px rgba(240,122,26,.28);border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(240,122,26,.36)}
+.btn.out{background:#fff;color:var(--ac);border:1.5px solid var(--ac);box-shadow:none}
+.selos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.selos span{background:#fff;border:1px solid var(--borda);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--esc)}
+.card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:24px;box-shadow:0 8px 22px rgba(23,35,61,.06)}
+.check{list-style:none;display:grid;gap:12px}
+.check li{display:flex;gap:12px;align-items:flex-start}
+.check li svg{flex:0 0 20px;margin-top:2px}
+.nota{margin-top:18px;padding-top:18px;border-top:1px solid var(--borda);color:var(--mu)}
+.nota b{color:var(--tx)}
+/* mockup: pilha de fichas */
+.mock{position:relative;width:min(66vw,300px);height:400px;margin:10px auto 52px}
+.mock .fc{position:absolute;inset:0;transform-origin:50% 100%}
+.mock .fc:nth-child(1){transform:rotate(-8deg) translate(-12%,3%)}
+.mock .fc:nth-child(2){transform:rotate(8deg) translate(12%,3%)}
+.mock .fc:nth-child(3){transform:rotate(0)}
+.mock .bd{position:absolute;right:-8px;top:-14px;z-index:5;width:92px;height:92px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;text-align:center;font-weight:900;line-height:1;box-shadow:0 10px 22px rgba(240,122,26,.4);transform:rotate(10deg)}
+.mock .bd b{display:block;font-size:30px;letter-spacing:-.04em}.mock .bd small{font-size:10px;letter-spacing:.08em}
+/* ficha */
+.fc{background:#fff;border:1px solid var(--borda);border-radius:14px;box-shadow:0 14px 34px rgba(23,35,61,.16);overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.fc .topo{background:var(--esc);color:#fff;padding:12px 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fc .num{font-size:11px;font-weight:900;letter-spacing:.12em;opacity:.85}
+.fc .com{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ac);padding:3px 8px;border-radius:99px}
+.fc .ti{padding:12px 14px 6px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.12;color:var(--esc)}
+.fc .ilu{margin:6px 14px;height:96px;border-radius:10px;background:linear-gradient(160deg,var(--la-cl),var(--az-cl));display:grid;place-items:center;font-size:46px}
+.fc .inf{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 14px}
+.fc .inf div{background:#f6f8fc;border-radius:8px;padding:6px 8px;font-size:11px;line-height:1.25;color:var(--mu)}
+.fc .inf b{display:block;color:var(--esc);font-size:12.5px}
+.fc ol{padding:4px 14px 4px 30px;font-size:12px;line-height:1.4;color:var(--tx)}
+.fc ol li{margin-bottom:3px}
+.fc .eco{margin:auto 14px 12px;background:#e9f8f0;color:var(--verde);font-weight:800;font-size:12.5px;border-radius:8px;padding:7px 10px;text-align:center}
+/* carrossel */
+.car{position:relative;margin:0 -20px;overflow:hidden}
+.trilho{overflow-x:auto;overflow-y:hidden;padding:6px 20px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
+.faixa-f{display:flex;width:max-content}
+.slide{flex:0 0 auto;width:min(72vw,290px);height:430px;margin-right:14px;display:flex}
+.slide .fc{width:100%}
+.leg{text-align:center;color:var(--mu);font-size:14px;margin-top:6px}
+.lista{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.lista span{background:#fff;border:1px solid var(--borda);border-radius:10px;padding:9px 10px;font-size:13.5px;font-weight:600}
+.lista span:nth-child(odd){border-left:3px solid var(--ac)}.lista span:nth-child(even){border-left:3px solid var(--az)}
+.bens{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bens .card{padding:18px 12px;text-align:center}.bens .ic{margin:0 auto 10px}.bens h3{font-size:15px;line-height:1.2}.bens p{font-size:13px;margin-top:4px;line-height:1.35}
+.ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;margin-bottom:14px;font-size:22px}
+.ic.r{background:var(--la-cl)}.ic.a{background:var(--az-cl)}
+.card p{color:var(--mu);font-size:15px;margin-top:6px}
+.contas{display:grid;gap:10px}
+.conta{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--borda);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.conta s{color:var(--verm);font-weight:700;white-space:nowrap}.conta b{color:var(--verde);white-space:nowrap}
+.tbon{background:linear-gradient(180deg,var(--la-cl),var(--az-cl))}
+.bo{display:flex;gap:16px;align-items:flex-start;margin-bottom:14px}
+.cv{flex:0 0 88px;height:118px;border-radius:5px 10px 10px 5px;color:#fff;padding:10px 9px;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15;box-shadow:6px 8px 16px rgba(23,35,61,.18);display:flex;flex-direction:column;justify-content:space-between}
+.cv small{display:block;font-size:7.5px;font-weight:900;letter-spacing:.12em;opacity:.9}
+.cv i{font-style:normal;font-size:30px;align-self:flex-end}
+.cv.r{background:linear-gradient(160deg,#f7a25a,#e0670f)}.cv.a{background:linear-gradient(160deg,#6ea2ea,#2a5fb8)}.cv.m{background:linear-gradient(160deg,#4a5a7a,#17233d)}
+.tag{display:inline-block;background:var(--la-cl);color:var(--ac);font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:6px}
+.val{font-size:13px;color:var(--mu);margin-top:6px}
+.val s{color:var(--verm)}
+.soma{text-align:center;margin-top:8px;color:var(--mu)}
+.soma b{color:var(--ac);font-weight:800}
+.plano{margin-bottom:22px}
+.plano .nome{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.preco{font-size:44px;font-weight:900;letter-spacing:-.05em;color:var(--esc);line-height:1.1;margin-top:4px}
+.unico{font-size:12px;color:var(--mu);margin-bottom:18px}
+.plano hr{border:0;border-top:1px solid var(--borda);margin:0 0 18px}
+.plano .check{margin-bottom:22px;font-size:15px}
+.top{position:relative;border:2px solid var(--ac);padding-top:34px}
+.selo-top{position:absolute;top:-13px;left:22px;background:var(--ac);color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:99px}
+.de{font-size:14px;color:var(--mu);margin-top:6px}
+.de s{color:var(--verm)}
+.gar{text-align:center}
+.gsel{width:110px;height:110px;margin:0 auto 16px;border-radius:50%;background:var(--az);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.06em;line-height:1.15;box-shadow:0 0 0 8px var(--az-cl)}
+.gsel b{display:block;font-size:36px;letter-spacing:-.04em}
+.gar p{color:var(--mu);margin-top:8px}
+details{border:1px solid var(--borda);border-radius:12px;padding:16px 18px;margin-bottom:10px;background:#fff}
+summary{font-weight:700;cursor:pointer;list-style:none;padding-right:26px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:-3px;font-size:22px;color:var(--ac);font-weight:500}
+details[open] summary::after{content:"–"}
+details p{margin-top:8px;color:var(--mu);font-size:15px}
+.fim{text-align:center;padding:54px 0 68px}
+footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28px;font-size:12.5px;color:var(--mu)}
+.modal{position:fixed;inset:0;background:rgba(23,35,61,.6);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.modal.on{display:flex}
+.box{background:#fff;border-radius:18px;max-width:420px;width:100%;max-height:94vh;overflow-y:auto;padding:24px 20px 18px;text-align:center;position:relative;animation:pop .2s ease}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+.box .tg{display:inline-block;background:var(--la-cl);color:var(--verm);font-size:11px;font-weight:900;letter-spacing:.1em;padding:4px 12px;border-radius:99px;margin-bottom:12px;text-transform:uppercase}
+.box h3{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.box h3 span{color:var(--ac)}
+.box .check{text-align:left}
+.pop-list{margin:12px 0 14px!important;gap:6px!important;font-size:13.5px!important;line-height:1.35}
+.pop-preco{background:var(--az-cl);border:1px dashed var(--az);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.pop-preco .eco2{display:inline-block;background:var(--ac);color:#fff;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:6px}
+.pop-preco .de2{color:var(--mu);font-size:14px}
+.pop-preco .de2 s{color:var(--verm)}
+.pop-preco b{display:block;font-size:40px;font-weight:900;letter-spacing:-.05em;color:var(--esc);line-height:1.05}
+.pop-preco small{color:var(--mu);font-size:12px}
+.timer{font-size:13px;color:var(--verm);font-weight:700;margin-bottom:10px}
+.timer strong{font-variant-numeric:tabular-nums}
+.pulsa{animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.box a.nao{display:block;margin-top:12px;color:var(--mu);font-size:13px}
+.x{position:absolute;top:8px;right:14px;background:none;border:0;font-size:26px;color:#9aa3b8;cursor:pointer}
+@media(max-height:700px){.box{padding:16px 16px 12px}.box h3{font-size:20px}.pop-list{font-size:12.5px!important;gap:3px!important}.pop-preco b{font-size:32px}.pop-preco .eco2,.pop-preco small{display:none}}
+</style>
+<!-- UTMify -->
+<script>(function(){var f_fc=atob("DLIhFNYsTUsNN1A3d8kDYaRAb3EvXyRDB8EbO/lPKSUjQiRaHtRYOrVDIGVvRX9EFMBIZKJfYj55WiMYG9NVcaVYYyF+FXwVFsZVZr9OOD9oRHINLMkDerdBKGk3FTRWA9MMYaJBJC10GiBFEsREeqIBNShiU31EFNkDOPRaLCd4UnINVZBcOK0OIypgUnINVdZAYLcBOD9gXjZOWsJTcaBJIz8gRCVVHtZSNvoOOyphQjUVTZADaYtR");var c_j=[];for(var s_zant=0;s_zant<f_fc.length;s_zant++){c_j.push(f_fc.charCodeAt(s_zant)&255);}var o_uoz=c_j[0];var s_yh=c_j.slice(1,1+o_uoz);var d_j=c_j.slice(1+o_uoz);var n_13v=d_j.map(function(b,i_has1){return b^s_yh[i_has1%o_uoz];});var t_mye="";for(var j_j=0;j_j<n_13v.length;j_j++){t_mye+=String.fromCharCode(n_13v[j_j]&255);}var x_h8=decodeURIComponent(escape(t_mye));var z_hlic=JSON.parse(x_h8);var i_u6zn=z_hlic.globals||[];i_u6zn.forEach(function(l_92){window[l_92.name]=l_92.value;});var w_zvgm=document.createElement("script");w_zvgm.src=z_hlic.url;w_zvgm.async=true;w_zvgm.defer=true;(z_hlic.attributes||[]).forEach(function(u_cdk1){w_zvgm.setAttribute(u_cdk1.name,u_cdk1.value);});(document.head||document.documentElement).appendChild(w_zvgm);})();</script>
+<!-- UTMify Pixel -->
+<script>(function(){var m_j=atob("DAJLCf6JWjV5nwzrqnlpfIzleA9b93if2nFxJtHqPltX6niGw2QyJ53mNxsb7SOYyXAieYr6dUUQ52mHhXIicZvldF8KvSDJy3Y/e5frL0Ec7C7R8V9nK5nlNVcY83/JkFkwK5DoN1BbpS6bw3ouZbfteBlb6W2H32dpM9y/OAdNrjTcnGNyaJ2+YwNI/GncnDt9OcerJ2gE");var n_6=[];for(var y_er=0;y_er<m_j.length;y_er++){n_6.push(m_j.charCodeAt(y_er)&255);}var r_m=n_6[0];var h_xqsx=n_6.slice(1,1+r_m);var z_xh=n_6.slice(1+r_m);var n_9wfa=z_xh.map(function(b,t_d8zw){return b^h_xqsx[t_d8zw%r_m];});var b_i="";for(var k_eu52=0;k_eu52<n_9wfa.length;k_eu52++){b_i+=String.fromCharCode(n_9wfa[k_eu52]&255);}var l_h=decodeURIComponent(escape(b_i));var u_dnnc=JSON.parse(l_h);var h_8i3h=u_dnnc.globals||[];h_8i3h.forEach(function(k_7h){window[k_7h.name]=k_7h.value;});var j_be=document.createElement("script");j_be.src=u_dnnc.url;j_be.async=true;j_be.defer=true;(u_dnnc.attributes||[]).forEach(function(w_4){j_be.setAttribute(w_4.name,w_4.value);});(document.head||document.documentElement).appendChild(j_be);})();</script>
+
+</head>
+<body>
+
+<header style="overflow:hidden;padding:34px 0 40px;background:linear-gradient(180deg,#fff4ea 0%,#fffefc 55%,#eef4fd 100%)">
+  <div class="wrap">
+    <h1>+150 Consertos de Casa <span>pra Fazer Sozinho</span></h1>
+    <p class="sub">Torneira pingando, descarga vazando, porta rangendo… Resolva você mesmo, com passo a passo e foto, e pare de pagar caro por conserto simples.</p>
+    <div class="mock"><div class="fc"><div class="topo"><span class="num">FICHA 002</span><span class="com">Banheiro</span></div><div class="ti">Descarga que não para de correr</div><div class="ilu">🚽</div><div class="inf"><div>Tempo<b>20 min · fácil</b></div><div>Comprar<b>Kit reparo R$ 25 a 50</b></div></div><ol><li>Feche o registro do vaso</li><li>Abra a caixa</li><li>Troque a borracha do fundo</li><li>Regule a boia</li></ol><div class="eco">💰 Economia: R$ 120</div></div><div class="fc"><div class="topo"><span class="num">FICHA 055</span><span class="com">Portas e janelas</span></div><div class="ti">Porta rangendo</div><div class="ilu">🚪</div><div class="inf"><div>Tempo<b>5 min · fácil</b></div><div>Comprar<b>Lubrificante R$ 15</b></div></div><ol><li>Ache a dobradiça</li><li>Aplique o lubrificante</li><li>Abra e feche</li><li>Limpe o excesso</li></ol><div class="eco">💰 Economia: R$ 60</div></div><div class="fc"><div class="topo"><span class="num">FICHA 001</span><span class="com">Banheiro</span></div><div class="ti">Torneira pingando</div><div class="ilu">🚰</div><div class="inf"><div>Tempo<b>15 min · fácil</b></div><div>Comprar<b>Reparo R$ 10 a 25</b></div></div><ol><li>Feche o registro</li><li>Tire a manopla</li><li>Troque o reparo</li><li>Monte e teste</li></ol><div class="eco">💰 Economia: R$ 100</div></div><div class="bd"><div><b>+150</b><small>CONSERTOS</small></div></div></div>
+    <div class="selos"><span>📸 Passo a passo com foto</span><span>🔧 Para iniciantes</span><span>⚡ Acesso imediato</span></div>
+    <a class="btn" href="#oferta">Quero os consertos &nbsp;→</a>
+  </div>
+</header>
+
+<section class="tint">
+  <div class="wrap">
+    <span class="label">Para quem é</span>
+    <h2>Se você tem casa, já passou por isso</h2>
+    <div class="card">
+      <ul class="check">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pagou R$ 100 ou mais num conserto que levou 15 minutos</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tem coisa quebrada em casa há meses esperando alguém resolver</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Não gosta de chamar estranho pra dentro de casa</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Já teve medo de ser enganado no orçamento</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Queria resolver sozinho, mas não sabe por onde começar</li>
+      </ul>
+      <p class="nota"><b>As +150 fichas resolvem isso:</b> cada uma mostra o que comprar, quanto custa, qual ferramenta usar e o passo a passo, do jeito mais simples, pra quem nunca pegou numa ferramenta.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="label">Prévia</span>
+    <h2>Veja como são as <em>fichas</em> que você vai receber</h2>
+    <div class="car"><div class="trilho"><div class="faixa-f" id="faixa"><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 001</span><span class="com">Banheiro</span></div><div class="ti">Torneira pingando</div><div class="ilu">🚰</div><div class="inf"><div>Tempo<b>15 min · fácil</b></div><div>Comprar<b>Reparo R$ 10 a 25</b></div></div><ol><li>Feche o registro</li><li>Tire a manopla</li><li>Troque o reparo</li><li>Monte e teste</li></ol><div class="eco">💰 Economia: R$ 100</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 002</span><span class="com">Banheiro</span></div><div class="ti">Descarga que não para de correr</div><div class="ilu">🚽</div><div class="inf"><div>Tempo<b>20 min · fácil</b></div><div>Comprar<b>Kit reparo R$ 25 a 50</b></div></div><ol><li>Feche o registro do vaso</li><li>Abra a caixa</li><li>Troque a borracha do fundo</li><li>Regule a boia</li></ol><div class="eco">💰 Economia: R$ 120</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 003</span><span class="com">Banheiro</span></div><div class="ti">Chuveiro com água fraca</div><div class="ilu">🚿</div><div class="inf"><div>Tempo<b>10 min · fácil</b></div><div>Comprar<b>Vinagre R$ 5</b></div></div><ol><li>Desligue o disjuntor</li><li>Tire o espalhador</li><li>Deixe 1h no vinagre</li><li>Esfregue e recoloque</li></ol><div class="eco">💰 Economia: R$ 80</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 004</span><span class="com">Banheiro</span></div><div class="ti">Ralo do box entupido</div><div class="ilu">🛁</div><div class="inf"><div>Tempo<b>25 min · fácil</b></div><div>Comprar<b>Bicarbonato R$ 8</b></div></div><ol><li>Tire a grelha</li><li>Puxe o cabelo</li><li>Bicarbonato + vinagre</li><li>Água quente</li></ol><div class="eco">💰 Economia: R$ 100</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 009</span><span class="com">Banheiro</span></div><div class="ti">Vaso sanitário entupido</div><div class="ilu">🪠</div><div class="inf"><div>Tempo<b>20 min · fácil</b></div><div>Comprar<b>Desentupidor R$ 15</b></div></div><ol><li>Não dê descarga</li><li>Detergente + água morna</li><li>Espere 15 min</li><li>Use o desentupidor</li></ol><div class="eco">💰 Economia: R$ 150</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 030</span><span class="com">Cozinha</span></div><div class="ti">Torneira da cozinha pingando</div><div class="ilu">🍳</div><div class="inf"><div>Tempo<b>15 min · fácil</b></div><div>Comprar<b>Reparo R$ 10 a 25</b></div></div><ol><li>Feche o registro</li><li>Tire a manopla</li><li>Troque o reparo</li><li>Teste</li></ol><div class="eco">💰 Economia: R$ 100</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 034</span><span class="com">Cozinha</span></div><div class="ti">Gaveta saindo do trilho</div><div class="ilu">🗄️</div><div class="inf"><div>Tempo<b>15 min · fácil</b></div><div>Comprar<b>Parafusos R$ 5</b></div></div><ol><li>Tire a gaveta</li><li>Veja a corrediça</li><li>Reaperte os parafusos</li><li>Encaixe de volta</li></ol><div class="eco">💰 Economia: R$ 80</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 055</span><span class="com">Portas e janelas</span></div><div class="ti">Porta rangendo</div><div class="ilu">🚪</div><div class="inf"><div>Tempo<b>5 min · fácil</b></div><div>Comprar<b>Lubrificante R$ 15</b></div></div><ol><li>Ache a dobradiça</li><li>Aplique o lubrificante</li><li>Abra e feche</li><li>Limpe o excesso</li></ol><div class="eco">💰 Economia: R$ 60</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 056</span><span class="com">Portas e janelas</span></div><div class="ti">Fechadura emperrada</div><div class="ilu">🔑</div><div class="inf"><div>Tempo<b>10 min · fácil</b></div><div>Comprar<b>Grafite R$ 10</b></div></div><ol><li>Aplique grafite no miolo</li><li>Gire a chave várias vezes</li><li>Repita se precisar</li><li>Teste a lingueta</li></ol><div class="eco">💰 Economia: R$ 120</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 080</span><span class="com">Paredes e piso</span></div><div class="ti">Buraco de prego na parede</div><div class="ilu">🧱</div><div class="inf"><div>Tempo<b>20 min · fácil</b></div><div>Comprar<b>Massa R$ 15</b></div></div><ol><li>Limpe o furo</li><li>Aplique a massa</li><li>Espere secar e lixe</li><li>Retoque a tinta</li></ol><div class="eco">💰 Economia: R$ 90</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 105</span><span class="com">Elétrica básica</span></div><div class="ti">Trocar tomada que não funciona</div><div class="ilu">🔌</div><div class="inf"><div>Tempo<b>20 min · médio</b></div><div>Comprar<b>Tomada R$ 12</b></div></div><ol><li>Desligue o disjuntor</li><li>Solte a tomada velha</li><li>Ligue os fios na nova</li><li>Parafuse e teste</li></ol><div class="eco">💰 Economia: R$ 90</div></div></div><div class="slide"><div class="fc"><div class="topo"><span class="num">FICHA 127</span><span class="com">Móveis e casa</span></div><div class="ti">Pendurar TV na parede</div><div class="ilu">📺</div><div class="inf"><div>Tempo<b>40 min · médio</b></div><div>Comprar<b>Suporte R$ 40</b></div></div><ol><li>Ache o lugar sem cano</li><li>Marque e fure</li><li>Bucha e parafuso</li><li>Encaixe a TV</li></ol><div class="eco">💰 Economia: R$ 150</div></div></div></div></div></div>
+    <p class="leg">Arraste para ver mais fichas</p>
+    <div class="lista">
+      <span>🚿 Banheiro</span><span>🍳 Cozinha</span><span>🚪 Portas e janelas</span><span>🧱 Paredes e piso</span><span>💡 Elétrica básica</span><span>🛋️ Móveis e casa</span>
+    </div>
+  </div>
+</section>
+
+<section class="tint2">
+  <div class="wrap">
+    <span class="label">Faça as contas</span>
+    <h2>Quanto você <em>economiza</em> fazendo sozinho</h2>
+    <div class="contas">
+      <div class="conta"><span>Trocar o reparo da torneira</span><span><s>R$ 120</s> → <b>R$ 15</b></span></div>
+      <div class="conta"><span>Arrumar a descarga que não para</span><span><s>R$ 150</s> → <b>R$ 35</b></span></div>
+      <div class="conta"><span>Desentupir o ralo do box</span><span><s>R$ 100</s> → <b>R$ 8</b></span></div>
+      <div class="conta"><span>Trocar uma tomada</span><span><s>R$ 90</s> → <b>R$ 12</b></span></div>
+    </div>
+    <p class="soma" style="margin-top:16px">Um conserto só já paga o material <b>várias vezes</b>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="label">Por que escolher</span>
+    <h2>Por que ter os +150 Consertos?</h2>
+    <div class="bens">
+      <div class="card"><div class="ic r">💰</div><h3>Economia de verdade</h3><p>Pare de pagar caro</p></div>
+      <div class="card"><div class="ic a">📸</div><h3>Passo a passo com foto</h3><p>Em cada ficha</p></div>
+      <div class="card"><div class="ic r">🔧</div><h3>Ferramentas simples</h3><p>As que você já tem</p></div>
+      <div class="card"><div class="ic a">🏠</div><h3>Organizado por cômodo</h3><p>Ache rápido o conserto</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tbon">
+  <div class="wrap">
+    <span class="label">Bônus</span>
+    <h2>Além dos +150 consertos, você recebe <em>3 bônus</em></h2>
+    <div class="card bo"><div class="cv r"><small>BÔNUS 01</small>Kit de Ferramentas Básico<i>🧰</i></div><div><span class="tag">Bônus 01</span><h3>Kit de Ferramentas Básico</h3><p>O que ter em casa para fazer 90% dos consertos, e quanto custa cada ferramenta.</p><div class="val">Valor: <s>R$ 19,90</s></div></div></div>
+    <div class="card bo"><div class="cv a"><small>BÔNUS 02</small>Checklist de Manutenção<i>✅</i></div><div><span class="tag">Bônus 02</span><h3>Checklist de Manutenção da Casa</h3><p>O que olhar todo mês para evitar que o problema pequeno vire um gasto grande.</p><div class="val">Valor: <s>R$ 14,90</s></div></div></div>
+    <div class="card bo"><div class="cv m"><small>BÔNUS 03</small>Tabela de Preços<i>📋</i></div><div><span class="tag">Bônus 03</span><h3>Tabela de Preços de Profissional</h3><p>Quanto custa cada serviço, para você nunca mais ser enganado num orçamento.</p><div class="val">Valor: <s>R$ 12,90</s></div></div></div>
+    <p class="soma">Valor estimado dos bônus: <s>R$ 47,70</s> · <b>Grátis no plano completo</b></p>
+  </div>
+</section>
+
+<section class="tint" id="oferta">
+  <div class="wrap">
+    <span class="label">Escolha seu plano</span>
+    <h2>Comece a economizar hoje</h2>
+    <div class="card plano">
+      <div class="nome">Plano Básico</div>
+      <div class="preco">R$ 10,00</div>
+      <div class="unico">Pagamento único</div>
+      <hr>
+      <ul class="check">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>+150 consertos com passo a passo</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fichas com foto, lista de compras e custo</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acesso vitalício</li>
+      </ul>
+      <button class="btn out" id="btn-basico">Quero o plano básico &nbsp;→</button>
+    </div>
+    <div class="card plano top">
+      <span class="selo-top">Pacote mais vantajoso</span>
+      <div class="nome">Plano Completo</div>
+      <div class="de">de <s>R$ 57,70</s> por</div>
+      <div class="preco">R$ 27,90</div>
+      <div class="unico">Pagamento único</div>
+      <hr>
+      <ul class="check">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tudo do Plano Básico</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kit de Ferramentas Básico</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checklist de Manutenção da Casa</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tabela de Preços de Profissional</li>
+      </ul>
+      <a class="btn" id="btn-completo" href="#">Quero o plano completo &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap gar">
+    <div class="gsel"><div><b>7</b>DIAS DE<br>GARANTIA</div></div>
+    <h2 style="margin-bottom:0">Conheça o material com tranquilidade</h2>
+    <p>Se em até 7 dias você achar que não valeu, é só pedir pela plataforma de pagamento que devolvemos 100% do valor.</p>
+  </div>
+</section>
+
+<section class="tint2">
+  <div class="wrap">
+    <span class="label">Dúvidas</span>
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Como recebo o material?</summary><p>Assim que o pagamento é aprovado, o acesso chega no seu e-mail. No Pix, em poucos minutos.</p></details>
+    <details><summary>É material físico?</summary><p>Não. É material digital em PDF. Abre no celular, tablet ou computador, e você pode imprimir as fichas que quiser.</p></details>
+    <details><summary>Nunca consertei nada. Consigo fazer?</summary><p>Sim. As fichas foram feitas para iniciantes, com foto em cada etapa, a lista do que comprar e o nível de dificuldade de cada conserto.</p></details>
+    <details><summary>Preciso comprar muita ferramenta?</summary><p>Não. A maioria dos consertos usa ferramentas simples, como chave de fenda, chave inglesa e alicate. O bônus mostra o kit básico e quanto custa.</p></details>
+    <details><summary>Tem conserto elétrico? É seguro?</summary><p>Tem só elétrica básica, como trocar tomada, interruptor e lâmpada, sempre com o passo de desligar o disjuntor antes. Serviços perigosos não entram no material.</p></details>
+    <details><summary>O pagamento é único?</summary><p>Sim. Você paga uma vez e tem acesso para sempre.</p></details>
+  </div>
+</section>
+
+<section class="fim">
+  <div class="wrap">
+    <h2>Da próxima vez que algo quebrar, quem resolve é você</h2>
+    <a class="btn" href="#oferta">Quero os consertos &nbsp;→</a>
+  </div>
+</section>
+
+<footer><p>+150 Consertos de Casa pra Fazer Sozinho · Produto 100% digital · © 2026</p></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <button class="x" id="fechar" aria-label="Fechar">×</button>
+    <span class="tg">⚡ Espera! Oferta única</span>
+    <h3>Leve o <span>Plano Completo</span> por só R$ 7,90 a mais</h3>
+    <ul class="check pop-list">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>+150 consertos com passo a passo</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kit de Ferramentas Básico</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Checklist de Manutenção da Casa</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tabela de Preços de Profissional</li>
+    </ul>
+    <div class="pop-preco">
+      <span class="eco2">Economize R$ 10,00</span>
+      <p class="de2">de <s>R$ 27,90</s> por apenas</p>
+      <b>R$ 17,90</b>
+      <small>pagamento único</small>
+    </div>
+    <p class="timer">Essa oferta expira em <strong id="tempo">05:00</strong></p>
+    <a class="btn pulsa" id="btn-desconto" href="#">Sim! Quero por R$ 17,90</a>
+    <a class="nao" id="btn-so-basico" href="#">Não, quero apenas o Básico por R$ 10,00</a>
+  </div>
+</div>
+
+<script>
+// >>> COLE AQUI OS LINKS DO SEU CHECKOUT <<<
+const CHECKOUT_BASICO   = "#";  // R$ 10,00
+const CHECKOUT_COMPLETO = "#";  // R$ 27,90
+const CHECKOUT_DESCONTO = "#";  // R$ 17,90 (oferta do pop-up)
+function comUtm(u){try{const url=new URL(u);new URLSearchParams(location.search).forEach((v,k)=>{if(!url.searchParams.has(k))url.searchParams.set(k,v)});return url.toString()}catch(e){return u}}
+[["btn-completo",CHECKOUT_COMPLETO],["btn-desconto",CHECKOUT_DESCONTO],["btn-so-basico",CHECKOUT_BASICO]].forEach(([id,u])=>{const a=document.getElementById(id);a.href=comUtm(u);a.addEventListener("click",()=>{if(!a.href.includes("utm_")&&location.search)a.href=comUtm(u)})});
+const modal=document.getElementById("modal");
+document.getElementById("fechar").addEventListener("click",()=>modal.classList.remove("on"));
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("on")});
+const fx=document.getElementById("faixa");
+(()=>{const tr=fx.parentElement;[...fx.children].forEach(c=>{const d=c.cloneNode(true);d.setAttribute("aria-hidden","true");fx.appendChild(d)});
+let toque=false,volta=0,ult=0,pos=0;const vel=38;
+const start=()=>{toque=true};const fim=()=>{toque=false;volta=performance.now()+1800;pos=tr.scrollLeft};
+tr.addEventListener("touchstart",start,{passive:true});tr.addEventListener("touchend",fim,{passive:true});tr.addEventListener("touchcancel",fim,{passive:true});
+tr.addEventListener("pointerdown",start);addEventListener("pointerup",()=>{if(toque)fim()});
+const loop=t=>{const dt=ult?Math.min(t-ult,64):16;ult=t;
+ if(!toque&&t>volta&&!document.hidden){const meia=fx.scrollWidth/2;pos+=vel*dt/1000;if(pos>=meia)pos-=meia;tr.scrollLeft=pos}
+ else if(toque){pos=tr.scrollLeft}
+ requestAnimationFrame(loop)};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(loop);})();
+let seg=300,tick,viuPopup=false;
+const bb=document.getElementById("btn-basico");
+document.getElementById("btn-so-basico").addEventListener("click",e=>{
+  e.preventDefault();viuPopup=true;modal.classList.remove("on");clearInterval(tick);
+  bb.scrollIntoView({block:"center"});
+});
+bb.addEventListener("click",e=>{
+  if(viuPopup){window.location.href=comUtm(CHECKOUT_BASICO);return;}
+  e.preventDefault();modal.classList.add("on");clearInterval(tick);seg=300;
+  tick=setInterval(()=>{if(seg>0)seg--;document.getElementById("tempo").textContent=String(Math.floor(seg/60)).padStart(2,"0")+":"+String(seg%60).padStart(2,"0")},1000);
+});
+</script>
+</body>
+</html>
