@@ -28,6 +28,10 @@ h3{font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--esc)}
 .btn{display:block;width:100%;text-align:center;background:var(--ac);color:#fff;text-decoration:none;font-weight:900;font-size:14px;letter-spacing:.04em;text-transform:uppercase;padding:18px 20px;border-radius:12px;box-shadow:0 12px 24px rgba(240,122,26,.28);border:0;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px rgba(240,122,26,.36)}
 .btn.out{background:#fff;color:var(--ac);border:1.5px solid var(--ac);box-shadow:none}
+.mockimg{display:block;width:92%;max-width:470px;height:auto;margin:4px auto 18px}
+.pl-img{display:block;width:84%;height:auto;margin:6px auto 14px}
+.pop-img{display:block;width:100%;max-width:220px;height:auto;margin:6px auto 2px}
+@media(max-height:700px){.pop-img{max-width:170px}}
 .selos{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .selos span{background:#fff;border:1px solid var(--borda);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--esc)}
 .card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:24px;box-shadow:0 8px 22px rgba(23,35,61,.06)}
@@ -142,7 +146,7 @@ footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28p
   <div class="wrap">
     <h1>+150 Consertos de Casa <span>pra Fazer Sozinho</span></h1>
     <p class="sub">Torneira pingando, descarga vazando, porta rangendo… Resolva você mesmo, com passo a passo e foto, e pare de pagar caro por conserto simples.</p>
-    <div class="mock"><div class="fc"><div class="topo"><span class="num">FICHA 002</span><span class="com">Banheiro</span></div><div class="ti">Descarga que não para de correr</div><div class="ilu">🚽</div><div class="inf"><div>Tempo<b>20 min · fácil</b></div><div>Comprar<b>Kit reparo R$ 25 a 50</b></div></div><ol><li>Feche o registro do vaso</li><li>Abra a caixa</li><li>Troque a borracha do fundo</li><li>Regule a boia</li></ol><div class="eco">💰 Economia: R$ 120</div></div><div class="fc"><div class="topo"><span class="num">FICHA 055</span><span class="com">Portas e janelas</span></div><div class="ti">Porta rangendo</div><div class="ilu">🚪</div><div class="inf"><div>Tempo<b>5 min · fácil</b></div><div>Comprar<b>Lubrificante R$ 15</b></div></div><ol><li>Ache a dobradiça</li><li>Aplique o lubrificante</li><li>Abra e feche</li><li>Limpe o excesso</li></ol><div class="eco">💰 Economia: R$ 60</div></div><div class="fc"><div class="topo"><span class="num">FICHA 001</span><span class="com">Banheiro</span></div><div class="ti">Torneira pingando</div><div class="ilu">🚰</div><div class="inf"><div>Tempo<b>15 min · fácil</b></div><div>Comprar<b>Reparo R$ 10 a 25</b></div></div><ol><li>Feche o registro</li><li>Tire a manopla</li><li>Troque o reparo</li><li>Monte e teste</li></ol><div class="eco">💰 Economia: R$ 100</div></div><div class="bd"><div><b>+150</b><small>CONSERTOS</small></div></div></div>
+    <img class="mockimg" src="img/mockup.webp" alt="+150 Consertos de Casa pra Fazer Sozinho com 4 bônus" width="1100" height="1100">
     <div class="selos"><span>📸 Passo a passo com foto</span><span>🔧 Para iniciantes</span><span>⚡ Acesso imediato</span></div>
     <a class="btn" href="#oferta">Quero os consertos &nbsp;→</a>
   </div>
@@ -230,6 +234,7 @@ footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28p
     </div>
     <div class="card plano top">
       <span class="selo-top">Pacote mais vantajoso</span>
+      <img class="pl-img" src="img/mockup.webp" alt="+150 Consertos com os 4 bônus" width="1100" height="1100" loading="lazy">
       <div class="nome">Plano Completo</div>
       <div class="de">de <s>R$ 84,60</s> por</div>
       <div class="preco">R$ 27,90</div>
@@ -282,6 +287,7 @@ footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28p
     <button class="x" id="fechar" aria-label="Fechar">×</button>
     <span class="tg">⚡ Espera! Oferta única</span>
     <h3>Leve o <span>Plano Completo</span> por só R$ 7,90 a mais</h3>
+    <img class="pop-img" src="img/mockup.webp" alt="Kit completo com os 4 bônus" width="1100" height="1100">
     <ul class="check pop-list">
       <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>+150 consertos com passo a passo</li>
       <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f07a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Guia de Limpeza Pesada</li>
