@@ -26,7 +26,9 @@ def ficha(n, com, ti, ic, tempo, custo, passos, eco):
             f'<div class="inf"><div>Tempo<b>{html.escape(tempo)}</b></div><div>Comprar<b>{html.escape(custo)}</b></div></div>'
             f'<ol>{ol}</ol><div class="eco">💰 Economia: R$ {eco}</div></div>')
 
-slides = "".join(f'<div class="slide">{ficha(*f)}</div>' for f in F)
+import glob, os
+fs=sorted(glob.glob(str(d/"fichas"/"ficha-*.webp")))
+slides="".join(f'<div class="slide"><img src="fichas/{os.path.basename(f)}" alt="Ficha {os.path.basename(f)[6:9]}" width="680" height="962" loading="{'eager' if i<4 else 'lazy'}" decoding="async"></div>' for i,f in enumerate(fs))
 mock = ficha(*F[1]) + ficha(*F[7]) + ficha(*F[0])
 out = (tpl.replace("{{CK}}", ck).replace("{{UTMIFY}}", utm)
           .replace("{{SLIDES}}", slides).replace("{{MOCK}}", mock))
