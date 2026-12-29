@@ -62,8 +62,8 @@ h3{font-size:18px;font-weight:700;letter-spacing:-.01em;color:var(--esc)}
 .fc .eco{margin:auto 14px 12px;background:#e9f8f0;color:var(--verde);font-weight:800;font-size:12.5px;border-radius:8px;padding:7px 10px;text-align:center}
 /* carrossel */
 .car{position:relative;margin:0 -20px;overflow:hidden}
-.trilho{overflow-x:auto;overflow-y:hidden;padding:6px 20px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.trilho::-webkit-scrollbar{display:none}
-.faixa-f{display:flex;width:max-content}
+.trilho{overflow:hidden;padding:6px 20px 18px;pointer-events:none;user-select:none;-webkit-user-select:none}.trilho::-webkit-scrollbar{display:none}
+.faixa-f{display:flex;width:max-content;will-change:transform}
 .slide{flex:0 0 auto;width:min(74vw,320px);margin-right:14px}
 .slide img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--borda);box-shadow:0 10px 26px rgba(23,35,61,.14);background:#fff}
 .leg{text-align:center;color:var(--mu);font-size:14px;margin-top:6px}
@@ -307,15 +307,9 @@ document.getElementById("fechar").addEventListener("click",()=>modal.classList.r
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("on")});
 const fx=document.getElementById("faixa");
 (()=>{const tr=fx.parentElement;[...fx.children].forEach(c=>{const d=c.cloneNode(true);d.setAttribute("aria-hidden","true");fx.appendChild(d)});
-let toque=false,volta=0,ult=0,pos=0;const vel=62;
-const start=()=>{toque=true};const fim=()=>{toque=false;volta=performance.now()+1800;pos=tr.scrollLeft};
-tr.addEventListener("touchstart",start,{passive:true});tr.addEventListener("touchend",fim,{passive:true});tr.addEventListener("touchcancel",fim,{passive:true});
-tr.addEventListener("pointerdown",start);addEventListener("pointerup",()=>{if(toque)fim()});
-const loop=t=>{const dt=ult?Math.min(t-ult,64):16;ult=t;
- if(!toque&&t>volta&&!document.hidden){const meia=fx.scrollWidth/2;pos+=vel*dt/1000;if(pos>=meia)pos-=meia;tr.scrollLeft=pos}
- else if(toque){pos=tr.scrollLeft}
- requestAnimationFrame(loop)};
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(loop);})();
+let ult=0,pos=0;const vel=62;
+const loop=t=>{const dt=ult?Math.min(t-ult,64):16;ult=t;const meia=fx.scrollWidth/2;pos+=vel*dt/1000;if(pos>=meia)pos-=meia;fx.style.transform="translate3d("+(-pos)+"px,0,0)";requestAnimationFrame(loop)};
+requestAnimationFrame(loop);})();
 let seg=300,tick,viuPopup=false;
 const bb=document.getElementById("btn-basico");
 document.getElementById("btn-so-basico").addEventListener("click",e=>{
