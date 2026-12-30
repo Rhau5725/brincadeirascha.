@@ -298,9 +298,9 @@ footer{border-top:1px solid var(--borda);text-align:center;padding:22px 20px 28p
 
 <script>
 // >>> COLE AQUI OS LINKS DO SEU CHECKOUT <<<
-const CHECKOUT_BASICO   = "#";  // R$ 10,00
-const CHECKOUT_COMPLETO = "#";  // R$ 27,90
-const CHECKOUT_DESCONTO = "#";  // R$ 17,90 (oferta do pop-up)
+const CHECKOUT_BASICO   = "https://ggcheckout.app/checkout/v5/q5HtyxALCAfVvQ3TdsmOkO";  // R$ 10,00
+const CHECKOUT_COMPLETO = "https://ggcheckout.app/checkout/v5/Zxi7WHSZstn8rSjMHHHHk2";  // R$ 27,90
+const CHECKOUT_DESCONTO = "https://ggcheckout.app/checkout/v5/5LlYVXfuXHoIHQ2Ac3O4xA";  // R$ 17,90 (oferta do pop-up)
 function comUtm(u){try{const url=new URL(u);new URLSearchParams(location.search).forEach((v,k)=>{if(!url.searchParams.has(k))url.searchParams.set(k,v)});return url.toString()}catch(e){return u}}
 [["btn-completo",CHECKOUT_COMPLETO],["btn-desconto",CHECKOUT_DESCONTO],["btn-so-basico",CHECKOUT_BASICO]].forEach(([id,u])=>{const a=document.getElementById(id);a.href=comUtm(u);a.addEventListener("click",()=>{if(!a.href.includes("utm_")&&location.search)a.href=comUtm(u)})});
 const modal=document.getElementById("modal");
